@@ -52,9 +52,9 @@ The response includes `id`, `classification`, `routing`, per-stage `pipeline` st
 
 ## Choose your categories
 
-Edit `config/service-business.json` or point `INTAKE_CONFIG` at your JSON profile. Define message types, business groups, descriptions and deterministic route labels. Retain `unknown` and `general` as manual-review fallbacks; restart after changing a profile. Invalid model IDs always use the manual-review fallback. Unknown routes cannot override it, and spam routes must remain log-only.
+Edit `config/service-business.json` or point `INTAKE_CONFIG` at your JSON profile. Define message types, business groups, descriptions and deterministic route labels. Retain `unknown` and `general` as manual-review fallbacks. After changing a profile in a non-Docker run, restart the process; with Docker, rebuild the image and recreate the container (for example `docker compose up -d --build`), because the image copies `config/` and Compose mounts only `/app/data`. Invalid model IDs always use the manual-review fallback. Unknown routes cannot override it, and spam routes must remain log-only.
 
-For compatibility, the response and SQLite schema still call the business group `venture`. The original categories and rules are available in `config/venture-studio.json`. The old separate files remain examples; the selected combined profile controls the app.
+For compatibility, the response and SQLite schema still name the business-group field `venture`. The selected combined profile (`config/service-business.json` or `INTAKE_CONFIG`) controls the app. Before upgrading from older revisions, remove any `INTAKE_CONFIG=config/venture-studio.json` override (that profile file was removed and the loader has no fallback) and use `config/service-business.json` or leave `INTAKE_CONFIG` unset.
 
 ## Pick one alert adapter
 
@@ -74,10 +74,6 @@ Destinations are operator settings, never lead/model output. Remote URLs require
 Accepted raw payloads and classification results persist in `data/intakes.db` by default; `INTAKE_DB_PATH` overrides that location (including the hosted disk path). Treat the DB, backups and console output as private customer data; the app does not encrypt them. Claude receives sender context, subject and about 3,000 body characters. [Anthropic's retention terms](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) apply. Alert providers also receive alert content.
 
 Sender websites are never fetched. The API retains its domain/website fields for compatibility, with website enrichment always skipped. A legacy `ENABLE_ENRICHMENT=true` setting refuses startup; remove it before upgrading. Loopback is the default bind; non-local binding requires `INTAKE_TOKEN`. Add HTTPS, gateway rate/body limits, provider budget limits and monitoring before internet exposure. No built-in usage quota or customer billing.
-
-## Done-for-you setup
-
-**$499 USD one-time**, approved for one business profile, one deployment, one inbound source connected by the buyer, one alert destination, a synthetic acceptance test and a 60-minute handoff. Hosting, API/email usage, provider accounts and ongoing support are separate. Availability and support terms must be finalized before sale. No checkout yet; see [SWAPMEET.md](SWAPMEET.md).
 
 ## Development and license
 

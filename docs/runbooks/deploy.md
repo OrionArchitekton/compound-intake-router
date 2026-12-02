@@ -32,7 +32,7 @@ Attach a paid [persistent disk](https://render.com/docs/disks) at `/var/data` an
 
 ## Configuration and delivery validation
 
-Select a profile, retaining `unknown` and `general` fallbacks. Restart after changes. The legacy studio profile is `config/venture-studio.json`; the combined profile now controls the app, not the old separate files.
+Select a profile, retaining `unknown` and `general` fallbacks. For Docker deployments, rebuild the image and recreate the container after any profile change (for example `docker compose up -d --build`), because `config/` is copied into the image and a restart alone keeps the previous profile. For a Render native Node service, deploy the updated branch manually through Render instead. The combined profile (`config/service-business.json` or `INTAKE_CONFIG`) controls the app.
 
 Choose one adapter using `.env.example`. Slack incoming webhooks choose their actual channel; route labels are metadata, not channel overrides. Email uses [Resend's send-email API](https://resend.com/docs/api-reference/emails/send-email), a verified sender and configured recipients. Verify recipient receipt separately after an explicitly authorized synthetic send. A generic webhook gets JSON with intake ID, destination label, sender, subject, classification, enrichment and plain-text summary. Remote targets require HTTPS; only loopback HTTP is allowed for local receiver tests. No redirects or automatic retry.
 
