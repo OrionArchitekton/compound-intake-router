@@ -54,7 +54,7 @@ The response includes `id`, `classification`, `routing`, per-stage `pipeline` st
 
 Edit `config/service-business.json` or point `INTAKE_CONFIG` at your JSON profile. Define message types, business groups, descriptions and deterministic route labels. Retain `unknown` and `general` as manual-review fallbacks; restart after changing a profile. Invalid model IDs always use the manual-review fallback. Unknown routes cannot override it, and spam routes must remain log-only.
 
-For compatibility, the response and SQLite schema still name the business-group field `venture`. The selected combined profile (`config/service-business.json` or `INTAKE_CONFIG`) controls the app.
+For compatibility, the response and SQLite schema still name the business-group field `venture`. The selected combined profile (`config/service-business.json` or `INTAKE_CONFIG`) controls the app. Before upgrading from older revisions, remove any `INTAKE_CONFIG=config/venture-studio.json` override (that profile file was removed and the loader has no fallback) and use `config/service-business.json` or leave `INTAKE_CONFIG` unset.
 
 ## Pick one alert adapter
 
